@@ -105,14 +105,13 @@ class Tieba:
 
         return self.call_api_post(path, data)
 
-    def page_claw(self, sort_type: int = -1, pn=-1, kz=-1, r=-1):
+    def page_claw(self, sort_type: int = 0, pn: int = 1):
         path = "/c/f/frs/page_claw"
+        return self.call_api_get(path, sort_type=sort_type, pn=pn)
 
-        if sort_type != -1:
-            return self.call_api_get(path, sort_type=sort_type)
-
-        if pn != -1 and kz != -1 and r != -1:
-            return self.call_api_get(path, pn=pn, kz=kz, r=r)
+    def get_thread(self, thread_id: int, pn: int = 1, r: int = 0):
+        path = "/c/f/pb/page_claw"
+        return self.call_api_get(path, pn=pn, kz=thread_id, r=r)
 
     def nestedFloor_claw(self, post_id: int, thread_id: int):
         path = "/c/f/pb/nestedFloor_claw"
